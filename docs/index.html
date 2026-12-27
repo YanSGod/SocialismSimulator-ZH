@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社会主义模拟器 简中汉化补丁下载与安装 | Socialism Simulator Simplified Chinese Patch · YanSGod</title>
+  <meta name="description" content="下载 YanSGod 制作的《社会主义模拟器》（Socialism Simulator）非官方简中汉化补丁。支持 Steam Windows 版 Build 9507342，保留英语和俄语，原版存档可接着玩。附安装、升级与还原说明。">
+  <link rel="canonical" href="https://yansgod.github.io/SocialismSimulator-ZH/">
+  <meta name="theme-color" content="#141214">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="社会主义模拟器 · Socialism Simulator 简中汉化补丁 | YanSGod">
+  <meta property="og:description" content="在 Steam Windows 版主菜单新增中文。中英俄共用原版四个存档槽，无需重新开局。下载玩家包，查看安装与还原步骤。">
+  <meta property="og:url" content="https://yansgod.github.io/SocialismSimulator-ZH/">
+  <meta property="og:image" content="https://yansgod.github.io/SocialismSimulator-ZH/cover.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Socialism Simulator 社区简体中文汉化补丁 · YanSGod">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { --ink:#141214; --paper:#faf3e4; --muted:#574f45; --cream:#fff2dc;
+      --red:#f13c28; --deep:#992717; --gold:#ffca68; --rule:#d0c5b0;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    h1,h2,p,ol { margin:0 }
+    a { color:inherit; text-underline-offset:.23em; text-decoration-thickness:1px }
+    a:hover { text-decoration-thickness:2px }
+    :focus-visible { outline:3px solid #159cc3; outline-offset:5px }
+    code { font: .95em/1.5 var(--mono); overflow-wrap:anywhere }
+    .wide { width:min(1200px,91%); margin-inline:auto }
+    .dark { background:var(--ink); color:var(--cream) }
+    .mast,nav,.brand,.actions,.foot { display:flex; align-items:center }
+    .mast,.foot { justify-content:space-between; gap:1rem }
+    .mast { min-height:72px; border-bottom:1px solid #453c35 }
+    .brand { gap:16px; font:700 20px/1 var(--mono); letter-spacing:.01em }
+    .mark { width:37px; height:20px; margin-left:4px; transform:skew(-22deg);
+      background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 14px) }
+    nav { gap:clamp(16px,3.6vw,44px); font-size:15px }
+    nav a,.brand { text-decoration:none }
+    nav a:hover,.brand:hover,.more:hover { color:var(--gold) }
+    .hero { position:relative; isolation:isolate; overflow:hidden }
+    .hero::before,.art { content:""; position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    .hero::before { background:var(--red); clip-path:polygon(61% 0,100% 0,100% 100%,49% 100%) }
+    .art { object-fit:cover; object-position:right center; clip-path:polygon(62% 0,100% 0,100% 100%,50% 100%) }
+    .intro { width:54%; padding:clamp(42px,5.2vw,72px) 0 clamp(50px,5.6vw,78px) }
+    .eyebrow { color:var(--gold); font:700 clamp(16px,1.65vw,21px)/1.4 var(--mono); letter-spacing:.045em }
+    h1 { margin:20px 0 23px; font-size:clamp(48px,5.25vw,72px); letter-spacing:-.025em;
+      font-weight:900; line-height:1.17; text-shadow:3px 4px #9f2a1c }
+    h1 span { display:block; margin-top:.17em; font-size:.73em; letter-spacing:.025em }
+    .lede { font-size:clamp(16px,1.38vw,18px); color:#e4dbcb }
+    .actions { flex-wrap:wrap; margin:30px 0 23px; gap:18px 27px }
+    .download { display:inline-flex; align-items:center; justify-content:center; padding:15px 22px;
+      gap:11px; font-weight:800; font-size:18px; line-height:1.5; background:var(--gold);
+      color:var(--ink); box-shadow:4px 4px 0 var(--red); text-decoration:none }
+    .download:hover { background:#ffdb93 }
+    .download:active { box-shadow:1px 1px 0 var(--red); transform:translate(3px,3px) }
+    .download b { font:700 16px var(--mono) }
+    .more { font-size:15px }
+    .version { font:14px/1.7 var(--mono); color:#d9cab7 }
+    .grid { display:grid; grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); padding-block:50px 44px }
+    section { scroll-margin:1rem }
+    .install { padding-right:clamp(36px,5vw,76px); border-right:1px solid var(--rule) }
+    .saves { padding-left:clamp(36px,5vw,76px) }
+    h2 { display:flex; align-items:center; gap:12px; font-size:27px; font-weight:850; line-height:1.4; margin-bottom:20px }
+    h2::before { content:""; width:7px; height:1em; background:var(--red); transform:skew(-12deg); margin-left:3px }
+    ol { list-style:none; padding:0; counter-reset:step }
+    li { counter-increment:step; position:relative; padding-left:42px; overflow-wrap:anywhere }
+    li+li,.saves p+p { margin-top:16px }
+    li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:.03em;
+      font:700 20px/1.43 var(--mono); color:var(--deep) }
+    .grid a,.foot a { color:var(--deep); font-weight:650 }
+    .hint,details,footer { font-size:15px; color:var(--muted) }
+    .hint { margin-top:21px }
+    details { margin-top:20px; border-top:1px solid var(--rule) }
+    summary { padding-top:14px; cursor:pointer; color:var(--deep); font-weight:700 }
+    details p { padding-top:8px; overflow-wrap:anywhere }
+    .foot { border-top:2px solid var(--ink); padding:23px 0 35px; align-items:flex-start }
+    .foot a { white-space:nowrap }
+    .links { display:flex; flex-wrap:wrap; gap:8px 21px; flex-shrink:0 }
+    @media(max-width:940px) {
+      .intro { padding:38px 0 46px }
+      .hero::before { clip-path:polygon(65% 0,100% 0,100% 100%,54% 100%) }
+      .art { clip-path:polygon(66% 0,100% 0,100% 100%,55% 100%) }
+      h1 { font-size:5.6vw }
+      .actions { gap:17px 20px; margin:23px 0 19px }
+      .download { padding:13px 16px; font-size:17px }
+      .foot { display:block }
+      .links { margin-top:12px }
+    }
+    @media(max-width:760px) {
+      .wide { width:89% }
+      .mast { min-height:61px }
+      .brand { font-size:17px; gap:11px }
+      .mark { width:29px; height:17px; background-size:auto; background-image:repeating-linear-gradient(90deg,var(--red) 0 7px,transparent 7px 11px) }
+      nav { font-size:14px; gap:20px }
+      nav .extra { display:none }
+      .hero { padding-top:clamp(148px,44vw,265px) }
+      .hero::before { height:clamp(148px,44vw,265px); clip-path:polygon(0 0,100% 0,100% 84%,0 100%) }
+      .art { width:210%; height:clamp(148px,44vw,265px); left:auto; right:0; object-position:right 37%;
+        clip-path:polygon(0 0,100% 0,100% 81%,0 97%) }
+      .intro { width:100%; padding:17px 0 37px }
+      h1 { margin:12px 0 16px; font-size:clamp(34px,10.5vw,57px); text-shadow:2px 3px #9f2a1c }
+      .lede { font-size:16px }
+      .actions { gap:18px 22px }
+      .version { font-size:13px }
+      .grid { display:block; padding:31px 0 }
+      .install { padding:0 0 27px; border:0; border-bottom:1px solid var(--rule) }
+      .saves { padding:27px 0 0 }
+      h2 { font-size:24px; margin-bottom:16px }
+      li { padding-left:35px }
+    }
+    @media(max-width:400px) {
+      .download { width:calc(100% - 4px) }
+      .actions { justify-content:center; margin-bottom:13px }
+      .version { text-align:center }
+      nav { gap:12px }
+    }
+  </style>
+</head>
+<body>
+  <header class="dark">
+    <div class="wide mast">
+      <a class="brand" href="https://github.com/YanSGod" aria-label="YanSGod 的 GitHub 主页"><span class="mark" aria-hidden="true"></span>YanSGod</a>
+      <nav aria-label="页面导航">
+        <a href="#install">安装指南</a>
+        <a class="extra" href="#saves">存档与还原</a>
+        <a href="https://github.com/YanSGod/SocialismSimulator-ZH" lang="en">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="dark">
+      <div class="wide hero">
+        <img class="art" src="cover.png" width="1920" height="1080" alt="" fetchpriority="high">
+        <div class="intro">
+          <p class="eyebrow" lang="en">Socialism Simulator</p>
+          <h1>社会主义模拟器<span>简中汉化补丁</span></h1>
+          <p class="lede">主菜单新增中文，保留英语和俄语。<br>可以接着玩原版存档，无需重新开局。</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.0/SocialismSimulator-SimplifiedChinese-1.1.0-9507342.zip">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
+              下载汉化补丁 <b>v1.1.0</b>
+            </a>
+            <a class="more" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/tag/v1.1.0">备用下载页 ↗</a>
+          </div>
+          <p class="version">Steam Windows 10 / 11　·　Build 9507342</p>
+        </div>
+      </div>
+    </div>
+    <div class="wide grid">
+      <section id="install" class="install">
+        <h2>安装与升级</h2>
+        <ol>
+          <li>在 Steam 安装并运行一次<a href="https://store.steampowered.com/app/1669360/Socialism_Simulator/">原版游戏</a>，然后退出。这个版本的补丁适用于构建 <strong>9507342</strong>，请在游戏盘预留约 1 GB。</li>
+          <li>把玩家 ZIP 完整解压到独立文件夹。打开 <code>SS-ZH.exe</code>，保持它和 <code>zh-Hans.sspatch</code> 在同一目录。</li>
+          <li>核对游戏路径，点<strong>「安装或升级」</strong>。路径有误时，在 Steam 库右击游戏，选「管理 → 浏览本地文件」，再用安装器的「浏览」选中 <code>Socialism Simulator.exe</code> 或 <code>data.win</code>。</li>
+          <li>安装成功后从 Steam 启动游戏，在主菜单右上角选<strong>「中文」</strong>。当前语言会变暗。切换后重新读档即可。</li>
+        </ol>
+        <p class="hint">已有 v1.0.0 且原版备份完好时，可直接升级。安装器离线运行，未签名，<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/Installer.cs">源码</a>随包提供。<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/docs/README.md">查看图文指南与排错</a></p>
+        <details>
+          <summary>核对玩家 ZIP 和 SHA-256</summary>
+          <p>备用下载页请选择下面的文件。Source code 中没有补丁。</p>
+          <p><code>SocialismSimulator-SimplifiedChinese-1.1.0-9507342.zip</code><br>9,444,720 字节</p>
+          <p><code>0381ce34146acb01d0e4eb0fd43f0037581046e98fcf8b6bc616ae9186e0b716</code></p>
+        </details>
+      </section>
+      <section id="saves" class="saves">
+        <h2>存档与还原</h2>
+        <p><strong>三种语言共用原版四个手动存档槽。</strong>覆盖一个槽位会影响所有语言，建议先备份重要进度。</p>
+        <p>旧汉化 v1.0.0 的独立存档仍留在原处，v1.1.0 不会导入或删除它们。</p>
+        <p>请保留安装器和游戏目录中的 <code>data.win.YanSGod.9507342.bak</code>。恢复时先退出游戏，用同一安装器选中原目录，点<strong>「还原原版」</strong>。还原不会回退游戏进度。</p>
+        <details>
+          <summary>汉化范围与译文来源</summary>
+          <p>2,551 条译文以俄文为底本，对照英文和事件脚本。翻译、界面文字与程序制作使用了生成式 AI，并对照脚本和游戏画面抽查。</p>
+          <p>部分插画中的小字与原版标志保留原样。尚未逐一通关全部路线，Steam 云存档与成就也未验证。</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wide foot">
+    <p>原作与发行　Sempiternal Rain<br>非官方简体中文汉化　YanSGod</p>
+    <div class="links">
+      <a href="https://github.com/YanSGod/SocialismSimulator-ZH/issues">反馈问题</a>
+      <a href="https://steamcommunity.com/app/1669360/discussions/0/519767375157963337/">Steam 讨论</a>
+      <a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/README_EN.txt" lang="en">English</a>
+    </div>
+  </footer>
+</body>
+</html>
