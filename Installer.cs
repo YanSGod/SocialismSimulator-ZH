@@ -1,4 +1,4 @@
-﻿// Socialism Simulator | 中文语言包 1.1.0 | YanSGod
+﻿// Socialism Simulator | 中文语言包 1.1.1 | YanSGod
 // .NET Framework 4.5+ • No internet access. Only the selected data.win, our original backup and temporary files are written.
 using System;
 using System.Text;
@@ -15,15 +15,16 @@ using Microsoft.Win32;
 using System.Reflection;
 [assembly: AssemblyTitle("Socialism Simulator 简体中文语言包")]
 [assembly: AssemblyProduct("Socialism Simulator • YanSGod")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 internal static class Patch {
     const string BaseHash="29e668822aab6aeefdc1ceae66d6a0a0abf343fc06155c3ae926fb6cd51bf1a1";
     const string LegacyHash="a876f323eb9e1ec1992582c3377ddc2656eca55eac29ac190950e239c61275f4";
-    // The distributor binds the 1.1.0 fingerprints at build time.
-    const string NewHash="7990e8242c9aa5cd2ffd76fa46e53cc15728961b4a1251256441454e39101b8a";
-    const string DeltaHash="fdefafd896767a537203ff570c2ed1bf1869cc508e8f0e150e1cefb4e289b1d7";
-    const int TargetBytes=318872768;
+    const string PreviousHash="7990e8242c9aa5cd2ffd76fa46e53cc15728961b4a1251256441454e39101b8a";
+    // The distributor binds the 1.1.1 fingerprints at build time.
+    const string NewHash="0303ae999795272ddced269cdfb20c3fcd512200a3996172d7c508962e9bbfa2";
+    const string DeltaHash="7e06fdef57b6a64326dc915809d6ba563a820ce91fc9d7b7bdb243e1a84bcadb";
+    const int TargetBytes=318889152;
     public const string Backup="data.win.YanSGod.9507342.bak";
     static string Digest(Stream s) {
         s.Position=0;
@@ -131,20 +132,22 @@ internal static class Patch {
         bool restore=action=="--restore", readOnly=action=="--check";
         if(!readOnly)RequireClosed();
         string status=Hash(data);
-        bool original=status==BaseHash, old=status==LegacyHash, current=status==NewHash;
+        bool original=status==BaseHash, current=status==NewHash;
+        string prior=status==PreviousHash?"v1.1.0":(status==LegacyHash?"v1.0.0":null);
+        bool old=prior!=null;
         if(!original && !old && !current)
-            throw new IOException("仅支持 Steam Windows Build 9507342 原版和本汉化包 v1.0.0、v1.1.0。文件不匹配，未作改动。");
+            throw new IOException("仅支持 Steam Windows Build 9507342 原版和本汉化包 v1.0.0、v1.1.0、v1.1.1。文件不匹配，未作改动。");
         if(restore && original)return "当前已是原版，无需还原。";
-        if(!restore && (NewHash.Length!=64 || DeltaHash.Length!=64 || TargetBytes<=0 || NewHash==BaseHash || NewHash==LegacyHash))
-            throw new InvalidDataException("本安装器尚未绑定 v1.1.0 补丁，无法安装。");
+        if(!restore && (NewHash.Length!=64 || DeltaHash.Length!=64 || TargetBytes<=0 || NewHash==BaseHash || NewHash==LegacyHash || NewHash==PreviousHash))
+            throw new InvalidDataException("本安装器尚未绑定 v1.1.1 补丁，无法安装。");
         bool has=BackupExists(bak);
         if(!original || has)VerifyBackup(bak);
         if(readOnly) {
-            if(current)return "已安装简体中文语言包 v1.1.0，原版备份校验通过。";
-            if(old)return "已安装 v1.0.0，原版备份校验通过，可直接升级到 v1.1.0。";
+            if(current)return "已安装简体中文语言包 v1.1.1，原版备份校验通过。";
+            if(old)return "已安装 "+prior+"，原版备份校验通过，可直接升级到 v1.1.1。";
             return "原版文件校验通过，可以安装。";
         }
-        if(!restore && current)return "已安装 v1.1.0，无需重复安装。";
+        if(!restore && current)return "已安装 v1.1.1，无需重复安装。";
         // A fresh install is derived from the original data.win only.
         // Upgrade and restore always read a verified 9507342 backup. No
         // delta ever uses an already-localised data.win as its base.
@@ -181,7 +184,7 @@ internal static class Patch {
                     throw new IOException("替换后校验未通过。请保留原版备份并检查游戏文件。");
             }
             if(restore)return "原版已还原。原版备份和所有存档均已保留。";
-            return (old?"已从 v1.0.0 升级至 v1.1.0。":"v1.1.0 安装完成。")+"请从 Steam 启动，在主菜单切换语言。";
+            return (old?"已从 "+prior+" 升级至 v1.1.1。":"v1.1.1 安装完成。")+"请从 Steam 启动，在主菜单切换语言。";
         } finally {
             if(own && File.Exists(temp))File.Delete(temp);
         }
@@ -238,7 +241,7 @@ internal sealed class Window : Form {
         Controls.Add(new Panel{BackColor=Color.FromArgb(184,57,48),Bounds=new Rectangle(0,0,624,5)});
         TextAt("SOCIALISM SIMULATOR    /    STEAM   9507342",26,20,560,23,9,muted,FontStyle.Bold);
         TextAt("简体中文语言包",23,45,386,50,22,ForeColor,FontStyle.Bold);
-        TextAt("社区汉化    v1.1.0    ·    YanSGod",386,54,228,31,10,accent,FontStyle.Regular);
+        TextAt("社区汉化    v1.1.1    ·    YanSGod",386,54,228,31,10,accent,FontStyle.Regular);
         TextAt("中文、英语、俄语共用存档。安装器不读取或修改存档。",26,97,575,28,10,muted,FontStyle.Regular);
         TextAt("游戏所在文件夹",26,144,540,24,10,ForeColor,FontStyle.Bold);
         dir=new TextBox{Bounds=new Rectangle(30,176,469,33),Font=new Font("Microsoft YaHei UI",11),Text=Patch.Locate(),
@@ -251,7 +254,7 @@ internal sealed class Window : Form {
                 if(fd.ShowDialog(this)==DialogResult.OK)dir.Text=Path.GetDirectoryName(fd.FileName);
             }
         };
-        status=TextAt("请退出游戏并核对目录。已安装 v1.0.0 时可直接升级，请保留原版备份。",26,215,570,51,10,muted,FontStyle.Regular);
+        status=TextAt("请退出游戏并核对目录。保留原版备份即可从 v1.0.0 或 v1.1.0 升级。",26,215,570,51,10,muted,FontStyle.Regular);
         dir.TextChanged+=delegate{status.Text="仅支持 Windows 版 Build 9507342。请核对所选目录。";status.ForeColor=muted;};
         install=MakeButton("安装或升级",30,280,276,50,true);
         restore=MakeButton("还原原版",318,280,277,50,false);
@@ -263,7 +266,7 @@ internal sealed class Window : Form {
         if(busy)return;
         string path=dir.Text;
         if(String.IsNullOrWhiteSpace(path)){status.Text="请先选择游戏所在的文件夹。";return;}
-        string msg=action=="--restore"?"在下列目录还原原版 data.win，保留备份和全部存档。":"在下列目录安装或升级 v1.1.0，保留原版备份。安装器不会修改存档。";
+        string msg=action=="--restore"?"在下列目录还原原版 data.win，保留备份和全部存档。":"在下列目录安装或升级 v1.1.1，保留原版备份。安装器不会修改存档。";
         if(MessageBox.Show(this,msg+"\r\n\r\n"+path+"\r\n\r\n继续吗？",Text,MessageBoxButtons.OKCancel,MessageBoxIcon.Question)!=DialogResult.OK)return;
         busy=true;choose.Enabled=install.Enabled=restore.Enabled=dir.Enabled=false;UseWaitCursor=true;
         status.ForeColor=muted;status.Text="正在校验并处理文件，请稍候…";

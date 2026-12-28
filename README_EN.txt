@@ -1,5 +1,7 @@
-﻿Socialism Simulator | Simplified Chinese translation v1.1.0
+﻿Socialism Simulator | Simplified Chinese translation v1.1.1
 Unofficial community patch by YanSGod for Steam on Windows, build 9507342.
+
+This update improves Chinese text layout on all 20 opening pages across the four parties, as well as in dialogue and endings. It also fixes construction costs touching the book border, keeps decision values with their labels, and improves line breaks in the tutorial, encyclopedia, diplomacy and council screens. Your v1.1.0 saves carry over.
 
 Shared saves
 
@@ -10,7 +12,7 @@ Install or upgrade
 1. Install the original game through Steam, launch it once and exit. Allow about 1 GB of free space on the game drive. Intended for Windows 10 and 11.
 2. Extract the entire player ZIP to a separate folder. Keep SS-ZH.exe and zh-Hans.sspatch from the same release together. No extra fonts are needed.
 3. Run SS-ZH.exe and check the game folder. Use Steam Library > Manage > Browse local files if needed. In the installer, click 浏览 and select Socialism Simulator.exe or data.win from that folder.
-4. Click 安装或升级 (Install or upgrade) and confirm. An installation of patch v1.0.0 with a verified original backup can be upgraded directly. Keep data.win.YanSGod.9507342.bak, the installer and the patch. The installer runs offline and never handles saved games. It is unsigned. Source and build instructions are in source.
+4. Click 安装或升级 (Install or upgrade) and confirm. You can upgrade directly from v1.0.0 or v1.1.0 if you kept the verified original backup. Keep data.win.YanSGod.9507342.bak, the installer and the patch. The installer runs offline and never handles saved games. It is unsigned. Source and build instructions are in source.
 5. Launch from Steam. Select EN, RU or 中文 at the top right. The selected language is dimmed. F11 toggles the display mode.
 
 Restore
