@@ -1,6 +1,6 @@
 # 安装与还原
 
-[返回汉化首页](../README.md) · [下载 v1.1.0 玩家包](https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.0/SocialismSimulator-SimplifiedChinese-1.1.0-9507342.zip)
+[返回汉化首页](../README.md) · [下载 v1.1.1 玩家包](https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.1/SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip)
 
 ## 安装前
 
@@ -14,7 +14,7 @@
 
 若路径不对，在 Steam 库右击游戏，选「管理 → 浏览本地文件」。在安装器中点「浏览」，选中对应目录的 `Socialism Simulator.exe` 或 `data.win`。
 
-点「安装或升级」并确认。若已安装汉化 v1.0.0 且原版备份完好，可直接升级。安装器在本地校验文件，将原件备份为 `data.win.YanSGod.9507342.bak`。请保留备份和安装器。出现安装成功提示后从 Steam 启动。
+点「安装或升级」并确认。若已安装汉化 v1.0.0 或 v1.1.0，且原版备份完好，可直接升级。安装器在本地校验文件，将原件备份为 `data.win.YanSGod.9507342.bak`。请保留备份和安装器。出现安装成功提示后从 Steam 启动。
 
 ## 选择语言和存档
 
@@ -24,7 +24,7 @@
 
 **三种语言共用原版四个槽。** 覆盖任一槽位都会影响其他语言。首次覆盖已有槽位会留下 `.pre110.bak`，上一次进度保存在 `.prev.bak`。建议先备份重要进度。安装器本身不读写存档。
 
-v1.0.0 汉化补丁的独立存档保留在原处，v1.1.0 不会导入或删除它们。这里的共用存档指游戏原版的四个手动槽位。
+v1.0.0 汉化补丁的独立存档保留在原处，v1.1.1 不会导入或删除它们。这里的共用存档指游戏原版的四个手动槽位。
 
 退出游戏后打开同一安装器，选中同一目录，点「还原原版」。还原时会保留游戏数据备份和存档，不会撤销游戏进度。原版可能保留待处理决策保存时的英语或俄语。语言偏好等设置与原版分开，Steam 云同步未验证。
 
