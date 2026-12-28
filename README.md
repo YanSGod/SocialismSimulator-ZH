@@ -3,10 +3,12 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.1/SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip">下载汉化补丁 v1.1.1</a></strong>　·　<a href="docs/README.md">安装与还原</a>　·　<a href="https://steamcommunity.com/app/1669360/discussions/0/519767375157963337/">Steam 讨论</a>　·　<a href="README_EN.txt">English</a>
+  <strong><a href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.1/SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip">下载汉化补丁 v1.1.1</a></strong>　·　<a href="https://yansgod.github.io/SocialismSimulator-ZH/#verify">校验下载包</a>　·　<a href="docs/README.md">安装与还原</a>　·　<a href="https://steamcommunity.com/app/1669360/discussions/0/519767375157963337/">Steam 讨论</a>　·　<a href="README_EN.txt">English</a>
 </p>
 
 <p align="center"><strong>Steam Windows 版 · Build 9507342</strong>　｜　需安装原版游戏　｜　中英俄共用原版四个存档槽</p>
+
+# 社会主义模拟器（Socialism Simulator）简体中文汉化补丁
 
 ## 七万两千人，七万两千份粮食
 
@@ -30,6 +32,8 @@
 1. 退出游戏，下载[玩家 ZIP](https://github.com/YanSGod/SocialismSimulator-ZH/releases/tag/v1.1.1)，**完整解压**到单独的文件夹。选文件名以 `SocialismSimulator` 开头的压缩包，`Source code` 里没有补丁。
 2. 运行 `SS-ZH.exe`，核对游戏目录，点 **安装或升级**。已安装 v1.0.0 或 v1.1.0，且原版备份完好时可直接升级。安装器离线运行，未签名，[源码](Installer.cs)随包提供。请保留安装器和游戏目录中的 `.bak` 备份。
 3. 从 Steam 启动，在主菜单右上角选择 **中文**。变暗的是当前语言。
+
+**主菜单还写着 1.0.0？** 那是游戏自己的版本号。更新汉化后它也不会变。请看安装器上的补丁版本，进游戏后再看右上角有没有「中文」。
 
 **原版进度可以接着玩。** 在主菜单切换语言后，读取原来的存档就行。三种语言共用四个原版槽位，覆盖一个槽位会影响所有语言。旧版汉化 v1.0.0 的独立存档保留在原处，新版不会导入它们。
 

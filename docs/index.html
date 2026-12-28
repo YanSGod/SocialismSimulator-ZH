@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>社会主义模拟器 简中汉化补丁下载与安装 | Socialism Simulator Simplified Chinese Patch · YanSGod</title>
+  <title>社会主义模拟器汉化补丁 v1.1.1 下载与安装 | Socialism Simulator · YanSGod</title>
   <meta name="description" content="下载 YanSGod 制作的《社会主义模拟器》（Socialism Simulator）非官方简中汉化补丁。支持 Steam Windows 版 Build 9507342，保留英语和俄语，原版存档可接着玩。附安装、升级与还原说明。">
   <link rel="canonical" href="https://yansgod.github.io/SocialismSimulator-ZH/">
   <meta name="theme-color" content="#141214">
@@ -17,6 +17,25 @@
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="Socialism Simulator 社区简体中文汉化补丁 · YanSGod">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "社会主义模拟器简体中文汉化补丁",
+    "alternateName": "Socialism Simulator Simplified Chinese Patch",
+    "url": "https://yansgod.github.io/SocialismSimulator-ZH/",
+    "author": {"@type": "Person", "name": "YanSGod", "url": "https://github.com/YanSGod"},
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareRequirements": "Socialism Simulator (Steam App 1669360, Build 9507342)",
+    "softwareVersion": "1.1.1",
+    "inLanguage": "zh-Hans",
+    "downloadUrl": "https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.1/SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip",
+    "releaseNotes": "https://github.com/YanSGod/SocialismSimulator-ZH/releases/tag/v1.1.1",
+    "image": "https://yansgod.github.io/SocialismSimulator-ZH/cover.png"
+  }
+  </script>
+  <script src="./verify.js" defer></script>
   <style>
     :root { --ink:#141214; --paper:#faf3e4; --muted:#574f45; --cream:#fff2dc;
       --red:#f13c28; --deep:#992717; --gold:#ffca68; --rule:#d0c5b0;
@@ -75,6 +94,9 @@
     details { margin-top:20px; border-top:1px solid var(--rule) }
     summary { padding-top:14px; cursor:pointer; color:var(--deep); font-weight:700 }
     details p { padding-top:8px; overflow-wrap:anywhere }
+    #verify input { display:block; max-width:100%; margin:10px 0; font:inherit }
+    #verify input::file-selector-button { background:var(--gold); color:var(--ink); border:1px solid var(--ink); font:inherit; padding:4px 12px; cursor:pointer }
+    #verify output { display:block; font-weight:700; color:var(--deep) }
     .foot { border-top:2px solid var(--ink); padding:23px 0 35px; align-items:flex-start }
     .foot a { white-space:nowrap }
     .links { display:flex; flex-wrap:wrap; gap:8px 21px; flex-shrink:0 }
@@ -138,11 +160,12 @@
           <h1>社会主义模拟器<span>简中汉化补丁</span></h1>
           <p class="lede">主菜单新增中文，保留英语和俄语。<br>可以接着玩原版存档，无需重新开局。</p>
           <div class="actions">
-            <a class="download" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.0/SocialismSimulator-SimplifiedChinese-1.1.0-9507342.zip">
+            <a class="download" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/download/v1.1.1/SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
-              下载汉化补丁 <b>v1.1.0</b>
+              下载汉化补丁 <b>v1.1.1</b>
             </a>
-            <a class="more" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/tag/v1.1.0">备用下载页 ↗</a>
+            <a class="more" href="#verify">校验 ZIP</a>
+            <a class="more" href="https://github.com/YanSGod/SocialismSimulator-ZH/releases/tag/v1.1.1">备用下载 ↗</a>
           </div>
           <p class="version">Steam Windows 10 / 11　·　Build 9507342</p>
         </div>
@@ -157,18 +180,23 @@
           <li>核对游戏路径，点<strong>「安装或升级」</strong>。路径有误时，在 Steam 库右击游戏，选「管理 → 浏览本地文件」，再用安装器的「浏览」选中 <code>Socialism Simulator.exe</code> 或 <code>data.win</code>。</li>
           <li>安装成功后从 Steam 启动游戏，在主菜单右上角选<strong>「中文」</strong>。当前语言会变暗。切换后重新读档即可。</li>
         </ol>
-        <p class="hint">已有 v1.0.0 且原版备份完好时，可直接升级。安装器离线运行，未签名，<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/Installer.cs">源码</a>随包提供。<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/docs/README.md">查看图文指南与排错</a></p>
-        <details>
-          <summary>核对玩家 ZIP 和 SHA-256</summary>
+        <p class="hint">已装 v1.0.0 或 v1.1.0 且原版备份完好时，可直接升级。安装器离线运行，未签名，<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/Installer.cs">源码</a>随包提供。<a href="https://github.com/YanSGod/SocialismSimulator-ZH/blob/main/docs/README.md">查看图文指南与排错</a></p>
+        <details id="verify">
+          <summary>核对 v1.1.1 玩家 ZIP 和 SHA-256</summary>
           <p>备用下载页请选择下面的文件。Source code 中没有补丁。</p>
-          <p><code>SocialismSimulator-SimplifiedChinese-1.1.0-9507342.zip</code><br>9,444,720 字节</p>
-          <p><code>0381ce34146acb01d0e4eb0fd43f0037581046e98fcf8b6bc616ae9186e0b716</code></p>
+          <p><code>SocialismSimulator-SimplifiedChinese-1.1.1-9507342.zip</code><br><data value="9449247">9,449,247</data> 字节</p>
+          <p><label hidden>选择未解压的 ZIP，浏览器只在本机核对，不上传文件。<input type="file" accept=".zip" id="zip"></label><output for="zip" aria-live="polite"></output></p>
+          <p>SHA-256<br><code class="sha256">135d3635bd8e192763affae2891d8e165237b40bd00028fe63c3aa68a7fac079</code></p>
+        </details>
+        <details>
+          <summary>装好后为什么主菜单还显示 1.0.0？</summary>
+          <p>主菜单标的是游戏版本。补丁版本请看安装器。v1.1.1 调整了四条路线的开场和结局分行，也修正了建设费用贴边、百科末行和决策数值的排版。原来的 v1.1.0 存档能继续用。</p>
         </details>
       </section>
       <section id="saves" class="saves">
         <h2>存档与还原</h2>
         <p><strong>三种语言共用原版四个手动存档槽。</strong>覆盖一个槽位会影响所有语言，建议先备份重要进度。</p>
-        <p>旧汉化 v1.0.0 的独立存档仍留在原处，v1.1.0 不会导入或删除它们。</p>
+        <p>旧汉化 v1.0.0 的独立存档仍留在原处，v1.1.1 不会导入或删除它们。</p>
         <p>请保留安装器和游戏目录中的 <code>data.win.YanSGod.9507342.bak</code>。恢复时先退出游戏，用同一安装器选中原目录，点<strong>「还原原版」</strong>。还原不会回退游戏进度。</p>
         <details>
           <summary>汉化范围与译文来源</summary>
